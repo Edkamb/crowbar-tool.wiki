@@ -17,9 +17,9 @@ java -jar build/libs/crowbar-1.0.0-all.jar --help
 * **(Pitfall)** Crowbar verifies local partial correctness, i.e., it ensures that methods does not throw exceptions on top-level. Support for exceptional behavior (like in JML) is planned. Note that as a proof fails when a method throws an exception, Crowbar ignores the recovery block and does not rethrow exceptions at `get` statements (as other proofs are assumed to have succeeded).
 * **(Pitfall)** Crowbar does not allow to specify a product to be generated and verifies the default product. Flatten the model before passing it to Crowbar.
 * **(Missing Feature)** Local Types do not support the full ABS language.
+* **(Missing Feature)** Crowbar does currently not support history-based specification with first-order logic. For such specifications, you can use [KeY-ABS](https://abs-models.org/tutorial_pdfs/KeY-ABS.pdf), Crowbar's predecessor system.
 * **(Bug)** There is a bug that certain patterns of generic types cause SMT-LIB code obligations to be mal-formed.
 
 # Theory and Background
-Crowbar does currently not support history-based specification with first-order logic. For such specifications, you can use [KeY-ABS](https://abs-models.org/tutorial_pdfs/KeY-ABS.pdf), Crowbar's predecessor system.
 
 Crowbar is based on [Behavioral Program Logic](https://doi.org/10.1007/978-3-030-29026-9_22), a generalization of dynamic logic and takes a lot of inspiration (and experiences from the development team) from [KeY](https://www.key-project.org/). For the theory of cooperative contracts, we refer to [this](https://doi.org/10.1007/978-3-030-64354-6_4) paper, for Session Types for Active Objects, an introduction is available [here](https://doi.org/10.1007/978-3-319-47846-3_19).
