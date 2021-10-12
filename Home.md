@@ -16,6 +16,7 @@ java -jar build/libs/crowbar-1.0.0-all.jar --help
 # Pitfalls and Known Bugs
 * **(Pitfall)** Crowbar verifies local partial correctness, i.e., it ensures that methods does not throw exceptions on top-level. Support for exceptional behavior (like in JML) is planned. Note that as a proof fails when a method throws an exception, Crowbar ignores the recovery block and does not rethrow exceptions at `get` statements (as other proofs are assumed to have succeeded).
 * **(Pitfall)** Crowbar does not allow to specify a product to be generated and verifies the default product. Flatten the model before passing it to Crowbar.
+* **(Missing Feature)** Local Types do not support the full ABS language.
 * **(Bug)** There is a bug that certain patterns of generic types cause SMT-LIB code obligations to be mal-formed.
 
 # Theory and Background
