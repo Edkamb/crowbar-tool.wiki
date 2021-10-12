@@ -28,20 +28,48 @@ interface I{
    Int add(Int i, Int j);
 }
 ```
-The default contract is `true`/`true`.
+The default contract is `true`/`true`. Contracts are inherited by subinterfaces.
 
 ## Synchronous Contracts
 Synchronous method contracts are pre-/postcondition pairs at the *class* level. The precondition describes only the fields and the postcondition described the return value and the fields of the class. Each caller must adhere to the precondition for a synchronous call with `.`, which is automatically added to the proof obligation by the system. Each such caller must *additionally* adhere to the asynchronous contract.
 Contract may use `old` and `last` to refer to the prestate  before method execution (`old`) or before the last suspension (`last`).
 
-Example:
-TBD
+Example that states that a field `counter` is only increased after method execution.
+```
+[Spec: Requires(this.counter == 0)] 
+[Spec: ObjInv(this.counter >= 0)] 
+class C(Int counter) implements I{
+   [Spec: Ensures(this.counter >= old(this.counter))] 
+   Int add(Int i, Int j){ ... ]
+
+   Int demo(){
+      this.counter = 5;
+      this.add(1,2);
+      assert this.counter >= 5; //guaranteed to hold
+   }
+}
+```
+The default contract is `true`/`true`. 
 
 ## Cooperative Contracts
-TBD
+When asynchronously calling methods with synchronous contracts, it is not safe for the callee to assume the synchronous precondition, as it must be ensured by the last *terminated* process, not the caller. This can be ensured by annotating context sets to specify which methods are candidates to be the last terminated process and must ensure the precondition (of the callee) as an additional postcondition (of the last process). Then, a special step called propagation ensures that all contracts are consistent.
+
+Crowbar does **not** implement propagation. Instead, it outputs static nodes that must be processed by an external static analysis to ensure  consistency. Such analyses are not based on program logics.
+
+Similarly, we allow to annotate `get` statements with resolving contracts. A resolving contract is a set of method names and the synchronization is allowed only on futures from these methods. Their asynchronous post-condition is used for the future. Again, Crowbar does *not* implement the external analysis. It is, e.g., implemented as a points-to analysis is [SACO](https://costa.fdi.ucm.es/web/saco.php).
+
+```
+class D implements J{
+   Int demo(Fut<Int> f){
+      [Spec : Resolves("M.I.add")]
+      Int i = f.get;
+      assert i >= 0; //guaranteed to hold, but outputs a static node
+   }
+}
+```
 
 ## Functional Contracts
-TBD
+`Requires`/`Ensures` pairs are also allowed at function definitions.
 
 # Verification
 TBD
