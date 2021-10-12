@@ -1,6 +1,7 @@
 
 # Contracts and Invariants
-
+The following code verifies that Euclid's algorithm returns a positive number if run on positives input.
+To try it out, run Crowbar on `examples/gcd.abs`.
 ```
 module CallS;
 
@@ -56,7 +57,43 @@ class LogC(Int f) implements LogI{
 
 
 # Local Types
-TBD
+Crowbar also supports a lightweight version of the Session Type System for ABS. It does not perform projection, but returns a static node to notify the user that it depends on correct projection.
+To try it out, run Crowbar on `examples/local.abs`.
+```
+module Test;
+
+[Spec:Role("server", this.s)]
+[Spec:Role("client", this.c)]
+[Spec:Role("database", this.d)]
+[Spec:ObjInv(this.s != null && this.c != null && this.d != null)]
+class C(Server s, Client c, Database d) {
+    // Role field aliasing
+    [Spec:Local("database!reset(true).Put(true)")]
+    Unit roleFieldAliasing() {
+        Database localdb = this.d;
+        Int a = 10;
+        if(a > 5) {
+            a = 0;
+        }
+        else {
+            a = 7;
+        }
+        this.d = null;
+        Fut<Int> sth = localdb!reset();
+        this.d = localdb;
+    }
+}
+```
 
 # Functions
-TBD
+Crowbar has experimental support for pre/post-conditions for the lightweight functional layer of ABS. ADTs are fully supported.
+Note that termination is *not* checked.
+```
+module M;
+
+[Spec : Requires(n > 0)]
+[Spec : Ensures(result > 0)]
+def Int fac(Int n) = if(n == 1) then 1 else n*fac(n-1);
+
+{}
+```
