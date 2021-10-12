@@ -1,6 +1,5 @@
-# Developer Documentation
-## Structure
+# Structure
 TBD
 
-## Adding a new type
+# Adding a new type
 TBD
