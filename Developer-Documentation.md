@@ -1,5 +1,47 @@
-# Structure
-TBD
+# General comments
+ * Always use `appendStmt` to extend the internal AST, as we match on the exact structure of the AST.
 
 # Adding a new type
-TBD
+
+## Adding the syntax
+First, extend the `DeductType` interface and implement the following four methods:
+* `extractMethodNode(classDecl: ClassDecl, name: String, repos: Repository): SymbolicNode` must return the root of a symbolic execution tree for method `name` in `classDelc`.
+* `extractInitialNode(classDecl: ClassDecl): SymbolicNode` must return the root of a symbolic execution tree for the initial block of `classDelc`.
+* `exctractMainNode(model: Model): SymbolicNode` must return the root of a symbolic execution tree for the initial block of the program.
+* `exctractFunctionNode(fDecl: FunctionDecl): SymbolicNode` must return the root for function declaration
+
+The interface must have an anonymous `companion object`
+
+If your type is no operating on some of these targets, say functions, return `emptySymNode()`
+If your type is supposed to generate proof obligations at another level, add extract methods here as well and call them from the main block (see below).
+
+Next, implement a schematic syntax and a concrete semantics. The schematic syntax is an abstract variable and is declared as
+```
+data class NewAbstractVar(val name : String) : NewType, AbstractVar{ ... }
+```
+this class is used to define schematic rules later.
+The concrete semantics is any implementation for the internal syntax of your specification.
+
+## Adding rules
+To add rules, extend the `Rule` class. The `Rule` constructor takes a schematic modality on which it will match.
+Matching takes a modality and unifies it with the current modality in the symbolic execution, by assigning concrete value to every instance of `AbstractVar`. For example, the following will match on every modality:
+```
+class NewRule(val repos: Repository) : Rule(Modality(
+    SeqStmt(StmtAbstractVar("FIRST"),StmtAbstractVar("CONT")),
+    NewAbstractVar("TYPE"))) {....
+```
+
+Each rule must override the `transform(cond: MatchCondition, input : SymbolicState): List<SymbolicTree>` method.
+The `MatchCondition` is an assignment from all `AbstractVar` instances in the constructor to concrete values. `input` is the current state of the symbolic execution. 
+
+You can retrieve the concrete values with, e.g., 
+```
+        val type = cond.map[NewAbstractVar("TYPE")] as NewType
+        val first = cond.map[StmtAbstractVar("FIRST")] as Stmt
+        val cont = cond.map[StmtAbstractVar("CONT")] as Stmt
+```
+Beware: (1) these casts are not checked statically (2) you **must** use the correct type for the schematic variable. For example `cond.map[NewAbstractVar("FIRST")]` will fail.
+
+## Adding the interface
+To enable users to invoke your type, extend the `deductType` option in `Main.kt` by adding another branch `"NewType" -> NewType::class` in its `convert` call.
+ 
