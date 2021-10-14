@@ -43,5 +43,5 @@ You can retrieve the concrete values with, e.g.,
 Beware: (1) these casts are not checked statically (2) you **must** use the correct type for the schematic variable. For example `cond.map[NewAbstractVar("FIRST")]` will fail.
 
 ## Adding the interface
-To enable users to invoke your type, extend the `deductType` option in `Main.kt` by adding another branch `"NewType" -> NewType::class` in its `convert` call.
+To enable users to invoke your type, extend the `deductType` option in `Main.kt` by adding another branch `"NewType" -> NewType::class` in its `convert` call. To connect rules with symbolic execution (1) extend the `getStrategy` function in `Strategy.kt` with another branch `NewType::class -> nextNewStrategy(repos)` and add a new function `fun nextNewStrategy(repos: Repository) : Strategy = DefaultStrategy(listOf(...))`, where `...` creates an instance of each rule you added.
  
