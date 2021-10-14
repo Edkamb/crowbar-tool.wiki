@@ -6,8 +6,8 @@ A prepackacked `.jar` file is available at TBD.
 To compile and package the latest code in the master branch, run (on a Linux system)
 ```
 git clone https://github.com/Edkamb/crowbar-tool.git .
-./gradlew shadowJar
-java -jar build/libs/crowbar-1.0.0-all.jar --help
+./gradlew assemble
+java -jar build/libs/crowbar.jar --help
 ```
 
 *Crowbar* needs a SMT-solver using the [SMT-LIBv2](https://smtlib.cs.uiowa.edu/) input format. It attempts to use [Z3](https://github.com/Z3Prover/z3) or [CVC4](https://cvc4.github.io/) using the `z3` or `cvc4` command. To use another command or solver, set the `-s` flag.
