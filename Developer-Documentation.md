@@ -1,5 +1,9 @@
 # General comments
  * Always use `appendStmt` to extend the internal AST, as we match on the exact structure of the AST.
+ * The front-end is split in three parts: `Repository.kt` collects information from the ABS AST. `ABSInterface.kt` translates the ABS AST into the Crowbar IR. `Main.kt` setups the `Repository` and extracts all proof obligations. 
+ * The back-end is mainly in `SMTInterface.kt`, which translates formulas of the Crowbar IR into SMT-LIB.
+    The counterexample generator is implemented in the `org.abs_models.crowbar.investigator` package.
+ * The middle-end is mainly in the `Rule.kt` (defining rules), `Match.kt` (applying one rule) and `Strategy.kt` (complete symbolic execution).
 
 # Adding a new type
 
