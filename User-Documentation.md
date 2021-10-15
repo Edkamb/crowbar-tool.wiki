@@ -84,7 +84,7 @@ For more targeted verification, use one of the following options. All identifier
 * `--main` verifies the main block of the model. If a model has several main blocks, Crowbar verifies the one chosen by the ABS compiler as the starting point.
 
 To generate an executable counterexample from all failed proof branches, set the option `--investigate`.
-The generated ABS files will be written into a temporary directory (default: `/tmp/), which can be set with `--tmp`.
+The generated ABS files will be written into a temporary directory (default: `/tmp/`), which can be set with `--tmp`.
 
 To get more output from Crowbar, use the `--verbose` option with a value `0,1,2,3`. To shorten the output SMT-LIB proves, set `--concise_proofs`. 
 
