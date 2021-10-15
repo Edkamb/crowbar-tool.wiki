@@ -74,7 +74,7 @@ class D implements J{
 # Verification
 To verify all proof obligations in a programs, run (from the root directory after building).
 ```
-java -jar build/libs/crowbar-1.1.0-all.jar --full <path/to/files>
+java -jar build/libs/crowbar.jar --full <path/to/files>
 ```
 For more targeted verification, use one of the following options. All identifiers must be fully qualified.
 * `-m, --method <module>.<class>.<method>` verifies a single method `<module>.<class>.<method>`
