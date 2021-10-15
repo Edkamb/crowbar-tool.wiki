@@ -20,6 +20,7 @@ java -jar build/libs/crowbar.jar --help
 * **(Missing Feature)** Crowbar does currently not support history-based specification with first-order logic. For such specifications, you can use [KeY-ABS](https://abs-models.org/tutorial_pdfs/KeY-ABS.pdf), Crowbar's predecessor system.
 * **(Bug)** There is a bug that certain patterns of generic types cause SMT-LIB code obligations to be mal-formed.
 * **(Bug)** If list literals are not rewritten, translation fails.
+* **(Bug)** Crowbar does not change for name clashes with its internal variable. Avoid using `result`, `old`, `last` or `heap` especially.
 
 # Theory and Background
 
