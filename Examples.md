@@ -97,3 +97,67 @@ def Int fac(Int n) = if(n == 1) then 1 else n*fac(n-1);
 
 {}
 ```
+
+# Counterexample Generation
+To help with proof debugging, Crowbar can attempt to generate counterexamples for failing proofs using the `--investigate` flag. To see it in action, run Crowbar on `examples/ceg.abs` and see how the generated counterexample files (`/tmp/crowbar-ce-{1-5}.abs`) showcase the three issues annotated in the source code.  
+Or just see the abridged example below:
+```
+module CEG;
+
+interface Sensor {
+  Int getReading();
+}
+
+class Reader {
+  Int maxTemp = 0;
+
+  [Spec: Requires(s != null)]
+  [Spec: Ensures(this.maxTemp >= old(this.maxTemp))]
+  Unit read(Sensor s) {
+    Fut<Int> reading = s!getReading();
+
+    // Issue: this.maxTemp could be overwritten while suspended
+    await reading?;
+    Int temp = reading.get;
+    if(temp > this.maxTemp) {
+      this.maxTemp = temp;
+    }
+  }
+}
+```
+A counterexample for the snippet above showing a case in which the value of `maxTemp` decreases in violation of the specification looks like this:
+```
+module Counterexample;
+interface Ce { Unit ce(); }
+
+class CeFrame implements Ce {
+	Int maxTemp = 1;
+
+	Unit ce() {
+		// Snippet from: read
+		// Assume the following pre-state:
+		String s = "object_?(1)";
+		// End of setup
+		
+		// Fut reading = s!getReading();
+		String reading = "fut_2";
+		
+		// await reading?;
+		// Assume the following assignments while blocked:
+		this.maxTemp = -1;
+		// End assignments
+		
+		// Int temp = (reading).get;
+		Int temp = 0;
+		if((temp > this.maxTemp)){
+			this.maxTemp = temp;
+		}
+		// return unit
+		// Proof failed here. Trying to show:
+		// Method postcondition: (heap.maxTemp>=old.maxTemp)
+		// Object invariant: true
+		// Failed to show the following sub-obligations:
+		// (select(store(heap, this.maxTemp, valueOf(fut_2)), this.maxTemp)>=heap.maxTemp)
+	}
+}
+```
