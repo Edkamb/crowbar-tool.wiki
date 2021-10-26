@@ -48,4 +48,16 @@ Beware: (1) these casts are not checked statically (2) you **must** use the corr
 
 ## Adding the interface
 To enable users to invoke your type, extend the `deductType` option in `Main.kt` by adding another branch `"NewType" -> NewType::class` in its `convert` call. To connect rules with symbolic execution (1) extend the `getStrategy` function in `Strategy.kt` with another branch `NewType::class -> nextNewStrategy(repos)` and add a new function `fun nextNewStrategy(repos: Repository) : Strategy = DefaultStrategy(listOf(...))`, where `...` creates an instance of each rule you added.
+
+# Counterexample Generation
+
+In the most abstract terms, Crowbar's counterexample generation works by reconstructing the executed program from the applied symbolic execution rules. To do so, it uses additional information stored in the `NodeInfo` object stored in every node of the symbolic execution tree.
+
+## Extending CEG
+
+To add support for new rules to the counterexample generator, create a new subtype of `NodeInfo` and extend the `NodeInfoVisitor` appropriately. The new `NodeInfo` subclass can in principle store arbitrary information that is necessary to properly reconstruct the executed statement. The `NodeInfo` class already provides the properties `smtExpressions` and `heapExpressions`, which can be used to pass arbitrary heap expressions and generic SMT expressions to the SMT solver to be evaluated in the counterexample model. Info objects also have to indicate if they are heap-anonymization points (like await statements) or full-anonymization points (like loops).
+
+Info objects for leaves in the symbolic execution tree should also implement the `LeafInfo` interface and provide a list of all proof obligations that have to be shown at this point.
+
+With new info objects in place, all that remains to enable counterexample generation is to provide an implementation of the new `visit` functions in the `NodeInfoRenderer`. These functions render the information from the `NodeInfo` objects into reconstructed program code with appropriate simplifications and modifications, using additional state information as well as the evaluated heap and SMT expressions that were 'registered' for evaluation in the `NodeInfo` object. Various helper functions are provided for rendering Formulas, Expressions, Terms, Locations, etc. Please refer to the existing rendering functions in `NodeInfoRenderer` for some examples.
  
