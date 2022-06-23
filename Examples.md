@@ -92,7 +92,9 @@ class C(Server s, Client c, Database d) {
         this.d = localdb;
     }
 }
-```
+``` 
+ 
+The specification of the class `C` uses three roles (`server`, `client`, `database`) used in the specification and connects them to fields which must contain the objects for these roles (`[Spec:Role("server", this.s)]...`). It, furthermore specifies an object invariant that these fields remain non-null. The method `C.roleFieldAliasing` is specified as calling `reset` on the `databa` and then terminating (`[Spec:Local("database!reset(true).Put(true)")]`). Note that (1) no other communication may happen and (2) that one can use additional condition and parameters and return values in the local type (`true` is used for both options here).
 
 # Functions
 Crowbar has experimental support for pre/post-conditions for the lightweight functional layer of ABS. ADTs are fully supported.
