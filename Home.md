@@ -3,7 +3,7 @@ The user documentation can be found [here](User-Documentation) and developer doc
 We assume that the user is familiar with basic ABS programming, an excellent [tutorial](https://abs-models.org/documentation/tutorials/language-tutorial/) and [language manual](https://abs-models.org/manual/) can be found on [their webpage](https://abs-models.org).
 
 # Installation
-A prepackacked `.jar` file is available at TBD.
+A prepackacked `.jar` file is available at the [release page](https://github.com/Edkamb/crowbar-tool/releases).
 
 To compile and package the latest code in the master branch, run (on a Linux system)
 ```
