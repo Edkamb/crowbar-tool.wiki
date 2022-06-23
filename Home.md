@@ -1,4 +1,4 @@
-Welcome to the *Crowbar* documentation. *Crowbar* is a deductive verification system for [ABS](abs-models.org).
+Welcome to the *Crowbar* documentation. *Crowbar* is a deductive verification system for [ABS](https://abs-models.org).
 
 # Installation
 A prepackacked `.jar` file is available at TBD.
