@@ -94,7 +94,9 @@ class C(Server s, Client c, Database d) {
 }
 ``` 
  
-The specification of the class `C` uses three roles (`server`, `client`, `database`) used in the specification and connects them to fields which must contain the objects for these roles (`[Spec:Role("server", this.s)]...`). It, furthermore specifies an object invariant that these fields remain non-null. The method `C.roleFieldAliasing` is specified as calling `reset` on the `databa` and then terminating (`[Spec:Local("database!reset(true).Put(true)")]`). Note that (1) no other communication may happen and (2) that one can use additional condition and parameters and return values in the local type (`true` is used for both options here).
+The specification of the class `C` uses three roles (`server`, `client`, `database`) used in the specification and connects them to fields which must contain the objects for these roles (`[Spec:Role("server", this.s)]...`). It, furthermore specifies an object invariant that these fields remain non-null. The method `C.roleFieldAliasing` is specified as calling `reset` on the `database` and then terminating (`[Spec:Local("database!reset(true).Put(true)")]`). 
+
+Note that (1) no other communication may happen, (2) that one can use additional condition and parameters and return values in the local type (`true` is used for both options here), and (3) the object playing the role of the `database` is loaded from the field containing it into a local variable and used. The system tracks the correct object and ensures that on termination and suspension the correct objects are stored in the fields assigned to roles.
 
 # Functions
 Crowbar has experimental support for pre/post-conditions for the lightweight functional layer of ABS. ADTs are fully supported.
