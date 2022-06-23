@@ -185,3 +185,4 @@ Then for each statement in the execution path the statement without context is a
 Finally, at the statement that fails the proof (here: `return`), additional information about the proof obligation is given (`*3`): what properties were supposed to be shown and which property is the one that fails.
 
 The counter-example is fully executable and can be debugged using additional output, or the debugging tools available for ABS.
+Here, the post-condition cannot be shown, while the (trivial) object invariant holds.
