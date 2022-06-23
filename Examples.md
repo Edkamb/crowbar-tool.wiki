@@ -56,6 +56,15 @@ class LogC(Int f) implements LogI{
 ```
 
 
+The method `GcdI.gcd` is specified interface in the as taking two positive numbers (`[Spec : Requires(p1 >= 0)] [Spec : Requires(p2 >= 0)]`) and returning a positive number (`[Spec : Ensures(result >= 0)]`). Two things are worth noting here: (1) There are two preconditions, which could have been written as one precondition with a conjunction. (2) The special variable `result` is used to refer to the return value.
+
+The method `LogI.log` is analogously specified.
+
+The class `GcdC` is specified using a creation condition and an invariant stating that the field `this.log` is non-null (`[Spec : Requires(log != null)] [Spec : ObjInv(log != null)]`). Its methods do not need more specification than given by the implemented interface, but the loop invariant is specified using `[Spec: WhileInv(b >= 0 && a > 0 && log != null)]`.
+
+The class `LogC` is specified using a creation condition that the counter `this.f` is initially `0` and an object invariant that is stays positive.
+The method `LogI.log` has a post-condition stating that the return value must be the current value of `this.f`. This is *additional* to the contract in the interface.
+
 # Local Types
 Crowbar also supports a lightweight version of the Session Type System for ABS. It does not perform projection, but returns a static node to notify the user that it depends on correct projection.
 To try it out, run Crowbar on `examples/local.abs`.
