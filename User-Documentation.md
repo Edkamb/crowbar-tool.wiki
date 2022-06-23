@@ -74,8 +74,9 @@ class D implements J{
 # Verification
 To verify all proof obligations in a programs, run (from the root directory after building).
 ```
-java -jar build/libs/crowbar.jar --full <path/to/files>
+java -jar build/libs/crowbar.jar <path/to/files> --full
 ```
+The option `--full` verifies all elements of the program, i.e., all classes, interfaces, functions and the main block.
 For more targeted verification, use one of the following options. All identifiers must be fully qualified.
 * `-m, --method <module>.<class>.<method>` verifies a single method `<module>.<class>.<method>`
 * `-i, --init <module>.<class>` verifies the initial block of `<module>.<class>`
@@ -83,11 +84,22 @@ For more targeted verification, use one of the following options. All identifier
 * `-f, --function <module>.<function>` verifies the function `<module>.<function>`
 * `--main` verifies the main block of the model. If a model has several main blocks, Crowbar verifies the one chosen by the ABS compiler as the starting point.
 
-To generate an executable counterexample from all failed proof branches, set the option `--investigate`.
-The generated ABS files will be written into a temporary directory (default: `/tmp/`), which can be set with `--tmp`.
+# Additional Parameters
+Crowbar supports the following additional parameters.
 
-To get more output from Crowbar, use the `--verbose` option with a value `0,1,2,3`. To shorten the output SMT-LIB proves, set `--concise_proofs`. 
+* To generate an executable counterexample from all failed proof branches, set the flag `-inv, --investigate` (default: off).
+The generated ABS files will be written into a temporary directory, which can be set with `-t, --tmp` (default: `/tmp/`).
+* To get more (or less) output from Crowbar, use the `--verbose` option with a value `0,1,2,3` (default: `1`). 
+* To shorten the output SMT-LIB proves, set the flag`--concise_proofs` (default: off). 
+* To use a different system for verification, set the `-d, --deduct` option. Local types are selected with `--deduct LocalType`, the standard system is selected with `--deduct PostInv` (default: `PostInv`).
+* To use a different SMT-solver, set the `-s, --smt <path/to/solver>` option. It will be called using `<path/to/solver> <path/to/tmp>/SMT-LIB-output.smt`. (default: `z3`).
+* To use a lightweight deadlock analysis that output the methods that cannot be part of any deadlock cycle, set the flag `-fr, --freedom` (default: off).
+* To output an overview over the available options, use `-h, --help`.
 
-To use a different system for verification, set the `--deduct` option. Local types are selected with `--deduct LocalType`.
+The following uses an alternative path to a solver to verify a single method against its local type with extra debug output.
+```
+java -jar build/libs/crowbar.jar example.abs --method Mod.Cla.Met - d LocalType -v 3 -s /bin/mysolver
+```
+
 
 Crowbar is fully automatic, it is not possible to interact with the proof system interactively.
