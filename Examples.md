@@ -147,7 +147,7 @@ class CeFrame implements Ce {
 	Int maxTemp = 1;
 
 	Unit ce() {
-		// Snippet from: read
+		// Snippet from: read (*1)
 		// Assume the following pre-state:
 		String s = "object_?(1)";
 		// End of setup
@@ -155,7 +155,7 @@ class CeFrame implements Ce {
 		// Fut reading = s!getReading();
 		String reading = "fut_2";
 		
-		// await reading?;
+		// await reading?; (*2)
 		// Assume the following assignments while blocked:
 		this.maxTemp = -1;
 		// End assignments
@@ -174,3 +174,14 @@ class CeFrame implements Ce {
 	}
 }
 ```
+
+We investigate the counterexample now. Context is removed, only a single class `CE` remains, which contains a single method `ce` and all fields of the original class (here: `Reader`). 
+
+The first part of `ce` sets up the required starting state (`*1`).
+Note that objects and futures are replaced by strings, as all external calls are abstracted by contracts and we can only compare object identity.
+
+Then for each statement in the execution path the statement without context is added: as discussed, objects and futures accesses are replaced by Strings. `await` and calls are replaced by a re-initialization to the state after reactivation (`*2`). The original statement is added as a comment. In case of branchings, the branching itself is preserved, but the non-taken branch is removed.
+
+Finally, at the statement that fails the proof (here: `return`), additional information about the proof obligation is given (`*3`): what properties were supposed to be shown and which property is the one that fails.
+
+The counter-example is fully executable and can be debugged using additional output, or the debugging tools available for ABS.
